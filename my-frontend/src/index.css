@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette — warm sand + teal */
+  --cream:    #FAFAF7;
+  --white:    #FFFFFF;
+  --sand:     #F4F1EB;
+  --border:   #E8E4DC;
+  --border2:  #D6D1C7;
+
+  --teal:     #3B9E8C;
+  --teal-lt:  #EBF7F5;
+  --teal-md:  #C5EBE5;
+  --teal-dk:  #2D7A6B;
+
+  --coral:    #E8725A;
+  --coral-lt: #FDF0ED;
+  --amber:    #D4924A;
+  --amber-lt: #FDF4E7;
+  --sage:     #6B8F71;
+  --sage-lt:  #EEF4EF;
+  --sky:      #4A90B8;
+  --sky-lt:   #EBF4FA;
+
+  --text:     #2C2A26;
+  --text-md:  #5C5850;
+  --text-lt:  #9C9488;
+
+  --r-sm:  8px;
+  --r:     14px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+
+  --shadow-sm: 0 1px 4px rgba(44,42,38,.06);
+  --shadow:    0 4px 16px rgba(44,42,38,.08);
+  --shadow-md: 0 8px 32px rgba(44,42,38,.10);
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: 'Sora', sans-serif; }
+input, select, textarea { font-family: 'Sora', sans-serif; }
