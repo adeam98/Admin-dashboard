@@ -4,24 +4,39 @@ server:
 spring:
   application:
     name: api-gateway
-
-zuul:
-  routes:
-    customer-service:
-      path: /customers/**
-      serviceId: customer-service
-    product-service:
-      path: /products/**
-      serviceId: product-service
-    order-service:
-      path: /orders/**
-      serviceId: order-service
+  cloud:
+    gateway:
+      # --- ADD THIS CORS BLOCK ---
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS # Crucial for browsers!
+            allowedHeaders: "*"
+      # ---------------------------
+      routes:
+        - id: customer-service
+          uri: lb://customer-service
+          predicates:
+            - Path=/customers/**
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/products/**
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/orders/**
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
-  discovery:
-    enabled: true
-
-
+  instance:
+    prefer-ip-address: true

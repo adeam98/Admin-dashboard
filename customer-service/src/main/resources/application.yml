@@ -8,13 +8,7 @@ spring:
 
   data:
     mongodb:
-      uri: mongodb://rootuser:rootpass@localhost:27017/customerdb?ssl=false&authSource=admin&authMechanism=SCRAM-SHA-1
-      authentication-database: admin
-      database: customerdb
-      username: rootuser
-      password: rootpass
-      host: localhost
-      port: 27017
+      uri: mongodb://localhost:27017/customerdb
 
 eureka:
   client:

@@ -6,7 +6,7 @@ RUN gradle clean assemble -x test
 # RUN gradle clean build -x test
 
 # Stage 2: Run
-FROM openjdk:17-jdk-alpine
+FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /order-service
 COPY --from=build /spring-boot-microservices/build/libs/order-service-*.jar order-service.jar
 EXPOSE 8083

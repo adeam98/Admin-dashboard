@@ -20,16 +20,13 @@ repositories {
 ext {
     set('springCloudVersion', "2023.0.3")
 }
-
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // The Gateway itself
+    implementation 'org.springframework.cloud:spring-cloud-starter-gateway'
+    // Eureka Client to find the services
     implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
-    // https://mvnrepository.com/artifact/io.springfox/springfox-boot-starter
-    // https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-netflix-ribbon
-    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-ribbon:2.2.10.RELEASE'
-    implementation ("io.springfox:springfox-boot-starter:3.0.0")
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // THE CRITICAL MISSING PIECE FOR SPRING BOOT 3:
+    implementation 'org.springframework.cloud:spring-cloud-starter-loadbalancer'
 }
 
 dependencyManagement {

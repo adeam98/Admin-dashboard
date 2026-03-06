@@ -3,7 +3,7 @@ WORKDIR /spring-boot-microservices
 COPY . .
 RUN gradle clean assemble -x test
 
-FROM openjdk:17-jdk-alpine
+FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /eureka-server
 COPY --from=build /spring-boot-microservices/build/libs/eureka-server-*.jar eureka-server.jar
 EXPOSE 8761

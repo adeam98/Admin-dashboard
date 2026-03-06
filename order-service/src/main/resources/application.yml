@@ -4,20 +4,14 @@ server:
 spring:
   application:
     name: order-service
-
   data:
     mongodb:
-      uri: mongodb://rootuser:rootpass@localhost:27017/orderdb?ssl=false&authSource=admin&authMechanism=SCRAM-SHA-1
-      authentication-database: admin
-      database: orderdb
-      username: rootuser
-      password: rootpass
-      host: localhost
-      port: 27017
+      uri: mongodb://localhost:27017/orderdb
 
-  eureka:
-    client:
-      service-url:
-       defaultZone: http://localhost:8761/eureka/
-    instance:
-      prefer-ip-address: true
+# MOVE THIS ALL THE WAY TO THE LEFT
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
